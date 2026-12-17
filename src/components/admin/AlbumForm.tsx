@@ -6,7 +6,7 @@ import { slugify } from "@/lib/cms/slug";
 import CoverField from "./CoverField";
 import MediaPicker from "./MediaPicker";
 import WorkflowBar, { type Status } from "./WorkflowBar";
-import { btnDanger, btnGhost, btnPrimary, Field, input, Notice } from "./ui";
+import { btnDanger, btnGhost, btnPrimary, Field, input, Notice, panel } from "./ui";
 import { okText, useSaver } from "./useSaver";
 
 export type AlbumData = {
@@ -22,7 +22,7 @@ function ItemRow({ item, disabled }: { item: ItemData; disabled: boolean }) {
   const [msg, setMsg] = useState("");
   const [busy, go] = useTransition();
   return (
-    <li className="grid gap-3 rounded-md border border-ink/20 bg-white p-3 sm:grid-cols-[8rem_1fr]">
+    <li className="grid gap-3 rounded-2xl border border-forest/10 bg-white p-3 sm:grid-cols-[8rem_1fr]">
       {item.kind === "image"
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={item.url} alt={alt} className="aspect-square w-full rounded object-cover sm:w-32" />
@@ -55,8 +55,8 @@ export default function AlbumForm({ initial, items, canPublish }: { initial: Alb
 
   return (
     <div className="space-y-8">
-      <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-        <div className="space-y-4">
+      <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 items-start lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className={`${panel} space-y-5`}>
           <Field label="Album title">
             <input className={input} value={d.title} maxLength={200} disabled={locked}
               onChange={(e) => { set("title", e.target.value); if (!slugTouched) set("slug", slugify(e.target.value)); }} />
@@ -64,7 +64,7 @@ export default function AlbumForm({ initial, items, canPublish }: { initial: Alb
           <Field label="Date (optional)"><input type="date" className={input} value={d.album_date} disabled={locked} onChange={(e) => set("album_date", e.target.value)} /></Field>
           <Field label="About this album"><textarea className={input} rows={4} maxLength={2000} value={d.description} disabled={locked} onChange={(e) => set("description", e.target.value)} /></Field>
         </div>
-        <aside className="space-y-4">
+        <aside className={`${panel} space-y-4 lg:sticky lg:top-6`}>
           {msg && <Notice kind={msg.kind}>{msg.text}</Notice>}
           <WorkflowBar status={initial.status} canPublish={canPublish} busy={pending} reviewNote={initial.review_note}
             onAction={act} onDelete={d.id ? () => remove(() => deleteAlbum(d.id!)) : undefined} />

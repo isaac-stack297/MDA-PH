@@ -15,7 +15,7 @@ export default function WorkflowBar({ status, canPublish, busy, reviewNote, onAc
   const locked = status === "published" && !canPublish;
 
   return (
-    <div className="space-y-3 rounded-md border border-ink/20 bg-paper p-4">
+    <div className="space-y-3 border-b border-forest/10 pb-4">
       <div className="flex items-center gap-2"><span className="text-sm font-semibold">Status:</span><StatusBadge status={status} /></div>
       {reviewNote && status === "draft" && <Notice kind="info">Sent back with a note: {reviewNote}</Notice>}
       {locked && <Notice kind="info">This is published. Only an approver can change it.</Notice>}

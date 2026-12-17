@@ -32,7 +32,7 @@ function Card({ m }: { m: MediaRow }) {
   }
 
   return (
-    <li className="overflow-hidden rounded-md border border-ink/20 bg-white">
+    <li className="overflow-hidden rounded-2xl border border-forest/10 bg-white">
       {m.kind === "image"
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={m.url} alt={m.alt || m.title} loading="lazy" className="aspect-square w-full object-cover" />
@@ -87,7 +87,7 @@ export default function MediaLibrary({ items, r2Ready }: { items: MediaRow[]; r2
       <div
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); void upload(e.dataTransfer.files); }}
-        className={`rounded-lg border-2 border-dashed p-6 text-center ${drag ? "border-forest bg-leaf/10" : "border-ink/30 bg-paper"}`}>
+        className={`rounded-lg border-2 border-dashed p-10 text-center ${drag ? "border-forest bg-leaf/10" : "border-ink/30 bg-paper"}`}>
         <p className="mb-3 text-sm">Drop photos or videos here, or</p>
         <button type="button" className={btnPrimary} onClick={() => fileInput.current?.click()}>Choose files</button>
         <input ref={fileInput} type="file" multiple accept={ACCEPT} className="sr-only" aria-label="Choose files to upload" onChange={(e) => { void upload(e.target.files); e.target.value = ""; }} />
@@ -97,7 +97,7 @@ export default function MediaLibrary({ items, r2Ready }: { items: MediaRow[]; r2
       {jobs.length > 0 && (
         <ul className="space-y-2" aria-live="polite">
           {jobs.map((j, i) => (
-            <li key={i} className="rounded-md border border-ink/20 bg-white p-3 text-sm">
+            <li key={i} className="rounded-2xl border border-forest/10 bg-white p-3 text-sm">
               <div className="flex justify-between gap-3"><span className="truncate">{j.name}</span><span>{j.error ? "Failed" : j.done ? "Done" : `${Math.round(j.progress * 100)}%`}</span></div>
               {j.error ? <p className="mt-1 text-red-800">{j.error}</p> : <progress className="mt-1 h-2 w-full" max={1} value={j.progress} aria-label={`Uploading ${j.name}`} />}
             </li>

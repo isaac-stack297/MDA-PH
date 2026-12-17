@@ -132,7 +132,8 @@ async function mk(opts) {
   // ---- approver ----
   const ap = await login(browser, "ap", "pw-ap");
   const A = ap.page;
-  ok("approver sees items waiting", await A.getByText(/waiting for your approval/).isVisible() && /3 item/.test(await A.getByText(/waiting for your approval/).innerText()), await A.getByText(/waiting for your approval|Nothing is waiting/).innerText());
+  const waiting = A.getByText("Waiting for your approval", { exact: true }).locator("..");
+  ok("approver sees items waiting", (await waiting.locator("dd").innerText()) === "3", await waiting.innerText());
   await A.goto(BASE + "/admin/posts");
   await A.getByText("Test Meeting Notice & Welcome").click();
   await A.waitForURL(/\/admin\/posts\/[0-9a-f-]{36}$/);

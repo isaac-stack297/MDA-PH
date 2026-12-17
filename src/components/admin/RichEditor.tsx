@@ -40,7 +40,7 @@ function Toolbar({ editor, pick }: { editor: Editor; pick: (k: "image" | "video"
   };
   const c = () => editor.chain().focus();
   return (
-    <div role="toolbar" aria-label="Formatting" className="sticky top-0 z-10 flex flex-wrap gap-1 rounded-t-md border-b border-ink/20 bg-sand p-2">
+    <div role="toolbar" aria-label="Formatting" className="sticky top-0 z-10 flex flex-wrap gap-1 rounded-t-2xl border-b border-forest/10 bg-sand p-2">
       <Btn label="Bold" on={() => c().toggleBold().run()} active={editor.isActive("bold")}><b>B</b></Btn>
       <Btn label="Italic" on={() => c().toggleItalic().run()} active={editor.isActive("italic")}><i>I</i></Btn>
       <Btn label="Underline" on={() => c().toggleUnderline().run()} active={editor.isActive("underline")}><u>U</u></Btn>
@@ -76,7 +76,7 @@ export default function RichEditor({ initialJSON, initialHTML, onChange, disable
   });
 
   return (
-    <div className="rounded-md border border-ink/30 bg-white">
+    <div className="rounded-2xl border border-forest/20 bg-white">
       {editor && !disabled && <Toolbar editor={editor} pick={setPicker} />}
       <EditorContent editor={editor} />
       {picker && editor && (

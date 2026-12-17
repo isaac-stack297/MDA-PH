@@ -5,7 +5,7 @@ import { slugify } from "@/lib/cms/slug";
 import CoverField from "./CoverField";
 import RichEditor, { type EditorJSON } from "./RichEditor";
 import WorkflowBar, { type Status } from "./WorkflowBar";
-import { Field, input, Notice } from "./ui";
+import { Field, input, Notice, panel } from "./ui";
 import { okText, useSaver } from "./useSaver";
 
 export type PostData = {
@@ -26,8 +26,8 @@ export default function PostForm({ initial, canPublish }: { initial: PostData; c
     run(() => savePost({ ...d, id: d.id, intent, note }), okText[intent], !d.id);
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <div className="space-y-4">
+    <form onSubmit={(e) => e.preventDefault()} className="grid gap-6 items-start lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className={`${panel} space-y-5`}>
         <Field label="Title">
           <input className={input} value={d.title} maxLength={200} disabled={locked}
             onChange={(e) => { set("title", e.target.value); if (!slugTouched) set("slug", slugify(e.target.value)); }} />
@@ -41,7 +41,7 @@ export default function PostForm({ initial, canPublish }: { initial: PostData; c
             onChange={(json, html) => setD((p) => ({ ...p, body_json: json, body_html: html }))} />
         </div>
       </div>
-      <aside className="space-y-4">
+      <aside className={`${panel} space-y-4 lg:sticky lg:top-6`}>
         {msg && <Notice kind={msg.kind}>{msg.text}</Notice>}
         <WorkflowBar status={initial.status} canPublish={canPublish} busy={pending} reviewNote={initial.review_note}
           onAction={act} onDelete={d.id ? () => remove(() => deletePost(d.id!)) : undefined} />
