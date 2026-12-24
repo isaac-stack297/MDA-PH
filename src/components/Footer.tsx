@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import mwaghavulLogo from "../../public/brand/mwaghavul-logo.png";
 import Icon from "./Icon";
 import { nav, site, whatsapp } from "@/lib/content";
 
@@ -11,7 +13,16 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span aria-hidden className="grid h-11 w-11 place-items-center rounded-full bg-linear-to-br from-forest to-leaf font-display text-xl font-bold text-marigold ring-2 ring-marigold">M</span>
+            <span className="block h-16 w-16 shrink-0 aspect-square overflow-hidden rounded-full ring-2 ring-marigold">
+              <Image
+                src={mwaghavulLogo}
+                alt=""
+                width={64}
+                height={64}
+                sizes="64px"
+                className="h-full w-full object-contain"
+              />
+            </span>
             <p className="font-display text-xl font-semibold text-marigold">{site.name}</p>
           </div>
           <p className="mt-4 max-w-xs text-sm text-sand/80">Keeping our people, language and culture connected, wherever we live.</p>

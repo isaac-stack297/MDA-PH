@@ -5,7 +5,7 @@ import { leaders } from "@/lib/content";
 
 export default function Leaders() {
   return (
-    <Section eyebrow="Leadership" title="Meet your leaders" action={{ href: "/leadership", label: "All officers" }}>
+    <Section eyebrow="Leadership" title="Meet our leaders" action={{ href: "/leadership", label: "All officers" }}>
       <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
         {leaders.slice(0, 4).map((l) => (
           <li key={l.role}>

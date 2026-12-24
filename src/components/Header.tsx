@@ -1,14 +1,26 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import mwaghavulLogo from "../../public/brand/mwaghavul-logo.png";
 import Icon from "./Icon";
 import { nav, site } from "@/lib/content";
 
-function Logo({ onClick }: { onClick?: () => void }) {
+function Logo({ onClick, preload = false }: { onClick?: () => void; preload?: boolean }) {
   return (
-    <Link href="/" onClick={onClick} className="flex items-center gap-3">
-      <span aria-hidden className="grid h-11 w-11 place-items-center rounded-full bg-linear-to-br from-forest to-leaf font-display text-xl font-bold text-marigold ring-2 ring-marigold">M</span>
+    <Link href="/" onClick={onClick} className="flex shrink-0 items-center gap-3">
+      <span className="block h-12 w-12 shrink-0 aspect-square overflow-hidden rounded-full ring-2 ring-marigold lg:h-14 lg:w-14">
+        <Image
+          src={mwaghavulLogo}
+          alt="Mwaghavul community emblem"
+          width={56}
+          height={56}
+          sizes="(min-width: 1024px) 56px, 48px"
+          preload={preload}
+          className="h-full w-full object-contain"
+        />
+      </span>
       <span className="font-display text-lg font-semibold leading-tight text-forest">
         {site.short}
         <span className="hidden font-sans text-xs font-normal text-ink/70 sm:block">Plateau people, Niger Delta home</span>
@@ -58,8 +70,8 @@ export default function Header() {
   return (
     <>
       <header className={`on-light sticky top-0 z-40 border-b border-forest/10 bg-paper/90 backdrop-blur transition-shadow ${scrolled ? "shadow-[0_8px_24px_-14px_rgba(18,64,43,.45)]" : ""}`}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Logo />
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:py-2">
+          <Logo preload />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">

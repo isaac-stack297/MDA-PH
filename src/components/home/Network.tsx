@@ -1,17 +1,23 @@
 import Reveal from "@/components/Reveal";
-import { network } from "@/lib/content";
+import { communityStructure } from "@/lib/content";
 
-// Positions (% of the panel) for the branches around the headquarters, in list order.
-const slots = [[18, 66], [22, 20], [78, 20], [82, 66]];
-const hub = [50, 36];
+// Shared viewBox coordinates (800 x 360) so the SVG lines and pills stay anchored together.
+const VB_W = 800;
+const VB_H = 360;
+const hub = { x: 400, y: 100 }; // bottom-centre of the MDA RIVERS pill (pill sits above y=100)
+const leftWing = { x: 200, y: 250 }; // top-centre of the Women Wing pill (pill sits below y=250)
+const rightWing = { x: 600, y: 250 }; // top-centre of the Men Wing pill (pill sits below y=250)
+
+const pctX = (x: number) => `${(x / VB_W) * 100}%`;
+const pctY = (y: number) => `${(y / VB_H) * 100}%`;
 
 export default function Network() {
-  let next = 0;
-  const nodes = network.map((b) => {
-    const hq = b.name.includes("HQ");
-    const [x, y] = hq ? hub : b.here ? [50, 82] : slots[next++ % slots.length];
-    return { ...b, hq, x, y };
-  });
+  const { eyebrow, heading, intro, centre, wings } = communityStructure;
+  const [firstWing, secondWing] = wings;
+  const wingNodes = [
+    { name: firstWing, ...leftWing },
+    { name: secondWing, ...rightWing },
+  ];
 
   return (
     <section className="relative bg-linear-to-b from-dusk to-forest text-sand">
@@ -22,31 +28,50 @@ export default function Network() {
 
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
         <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-marigold">
-          <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />One family
+          <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />{eyebrow}
         </p>
-        <h2 className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl">Part of the wider Mwaghavul family</h2>
+        <h2 className="text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl">{heading}</h2>
         <span aria-hidden className="mt-4 block h-1 w-14 rounded-full bg-marigold" />
-        <p className="mt-8 max-w-2xl text-lg text-sand/90">The Mwaghavul Development Association is the apex body of the Mwaghavul people, with branches at home and abroad.</p>
+        <p className="mt-8 max-w-2xl text-lg text-sand/90">{intro}</p>
 
         <Reveal>
-          <div className="relative mt-10 h-72 rounded-3xl border border-sand/20 bg-forest-deep/60 sm:h-96">
-            <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" className="absolute inset-0 h-full w-full">
-              <ellipse cx="50" cy="51" rx="33" ry="33" className="stroke-gold/35" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
-              {nodes.filter((n) => !n.hq).map((n) => (
-                <line key={n.name} x1={hub[0]} y1={hub[1]} x2={n.x} y2={n.y} className={n.here ? "stroke-marigold" : "stroke-gold/55"} strokeWidth={n.here ? 3 : 1.5} vectorEffect="non-scaling-stroke" />
+          <figure className="mt-10 rounded-3xl border border-sand/20 bg-forest-deep/60 py-4 sm:py-6 md:px-6 md:py-8">
+            <figcaption className="sr-only">
+              {centre}, with two wings: {firstWing} and {secondWing}.
+            </figcaption>
+            <div aria-hidden="true" className="relative mx-auto h-60 w-full max-w-[800px] sm:h-72 md:h-auto md:aspect-[800/360]">
+              <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="none" fill="none" className="absolute inset-0 h-full w-full">
+                {wingNodes.map((wing) => (
+                  <line
+                    key={wing.name}
+                    x1={hub.x}
+                    y1={hub.y}
+                    x2={wing.x}
+                    y2={wing.y}
+                    className="stroke-gold/60"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                ))}
+              </svg>
+              <div
+                style={{ left: pctX(hub.x), top: pctY(hub.y) }}
+                className="absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full border-2 border-gold bg-clay px-5 py-2.5 text-center text-sm font-bold tracking-wide text-sand shadow-lg sm:px-7 sm:py-3 sm:text-base"
+              >
+                {centre}
+              </div>
+              {wingNodes.map((wing) => (
+                <div
+                  key={wing.name}
+                  style={{ left: pctX(wing.x), top: pctY(wing.y) }}
+                  className="absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-gold/60 bg-forest-deep px-3.5 py-2 text-center text-sm font-semibold text-sand sm:px-6 sm:py-2.5 md:text-base"
+                >
+                  {wing.name}
+                </div>
               ))}
-            </svg>
-            <ul>
-              {nodes.map((n) => (
-                <li key={n.name} style={{ left: `${n.x}%`, top: `${n.y}%` }} className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 text-center font-semibold ${
-                  n.here ? "border-sand bg-marigold px-4 py-2.5 text-xs text-forest-deep shadow-lg sm:px-7 sm:py-3 sm:text-base"
-                  : n.hq ? "border-gold bg-clay px-4 py-2 text-xs text-sand shadow-lg sm:px-7 sm:py-3 sm:text-base"
-                  : "border-gold/60 bg-forest-deep px-3 py-1.5 text-xs text-sand sm:px-5 sm:py-2 sm:text-sm"}`}>
-                  {n.name}{n.here && " · You are here"}
-                </li>
-              ))}
-            </ul>
-          </div>
+            </div>
+          </figure>
         </Reveal>
       </div>
 

@@ -93,7 +93,7 @@ export default function About() {
         <ol className="relative ml-3 space-y-8 border-l-2 border-forest/20 pl-8">
           {timeline.map((t) => (
             <li key={t.title} className="relative">
-              <span aria-hidden className="absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-4 border-paper bg-clay" />
+              <span aria-hidden className="absolute -left-10.25 top-1.5 h-4 w-4 rounded-full border-4 border-paper bg-clay" />
               <p className="text-xs font-semibold uppercase tracking-wider text-clay">{t.when}</p>
               <h3 className="mt-1 text-xl text-forest">{t.title}</h3>
               <p className="mt-2 max-w-2xl text-ink/75">{t.body}</p>
@@ -130,7 +130,7 @@ export default function About() {
       </Section>
 
       <Section id="mda" eyebrow="The wider family" title="Mwaghavul Development Association">
-        <p className="max-w-3xl text-lg leading-relaxed">The MDA describes itself as the apex body of the Mwaghavul people, based in Mangu. It has branches at home and abroad, and a Women Wing.</p>
+        <p className="max-w-3xl text-lg leading-relaxed">The MDA is the apex body of the Mwaghavul people, based in Mangu. It has branches at home and abroad with sub-groups such as the Men Wing and the Women Wing.</p>
         <ul className="mt-6 flex flex-wrap gap-3">
           {network.map((b) => (
             <li key={b.name} className={`rounded-full border px-5 py-2.5 text-sm font-medium ${b.here ? "border-clay bg-clay text-white" : "border-forest/20 text-forest"}`}>

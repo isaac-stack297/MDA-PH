@@ -16,6 +16,8 @@ export const nav = [
 
 export const leaders = [
   { role: "Mishkaham, Port Harcourt", name: "Name to be confirmed" },
+  { role: "Chairman", name: "Name to be confirmed" },
+  { role: "Vice Chairman", name: "Name to be confirmed" },
   { role: "Secretary", name: "Name to be confirmed" },
   { role: "Treasurer", name: "Name to be confirmed" },
   { role: "Women Wing Leader", name: "Name to be confirmed" },
@@ -73,7 +75,7 @@ export const welcome: { by: string; message: string | null } = {
 export const pillars = [
   { title: "Community", text: "A welcoming network for Mwaghavul families, students and workers in Port Harcourt." },
   { title: "Culture", text: "Language, festivals and stories passed on to the next generation." },
-  { title: "Welfare", text: "Mutual support in good times and hard times. Dues and giving are coming soon." },
+  { title: "Welfare", text: "Mutual support in good times and hard times." },
 ];
 
 export const events: { title: string; date: string | null; venue: string; note?: string }[] = [
@@ -86,10 +88,20 @@ export const phrase: { mwaghavul: string; english: string } | null = null;
 // Paste the WhatsApp group invite link here when available.
 export const whatsapp = "";
 
+// Home page community structure diagram.
+export const communityStructure = {
+  eyebrow: "One community",
+  heading: "Our community structure",
+  intro: "MDA Rivers brings the community together through two wings: the Women Wing and the Men Wing.",
+  centre: "MDA RIVERS",
+  wings: ["Women Wing", "Men Wing"],
+} as const;
+
+// Still used by the About page (/about#mda); kept unchanged until confirmed.
 export const network = [
   { name: "Port Harcourt", here: true },
   { name: "Mangu (HQ)", here: false },
-  { name: "Lagos", here: false },
+  { name: "Men Wing", here: false },
   { name: "United States", here: false },
   { name: "Women Wing", here: false },
   { name: "Youth", here: false },
