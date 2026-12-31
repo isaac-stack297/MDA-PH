@@ -12,7 +12,7 @@ export default function Hero() {
       <div aria-hidden className="float absolute -left-10 top-24 h-36 w-36 rounded-full bg-marigold/15 blur-2xl" />
       <div aria-hidden className="drift absolute right-1/3 top-12 hidden h-3 w-3 rounded-full bg-marigold sm:block" />
       <div aria-hidden className="float absolute bottom-40 left-1/4 hidden h-2.5 w-2.5 rotate-45 bg-sand/60 sm:block" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-36 pt-12 sm:px-6 sm:pb-44 sm:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:pt-24">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-36 pt-12 sm:px-6 sm:pb-44 sm:pt-20 lg:grid-cols-[1.4fr_1fr] lg:gap-8 lg:pt-24 xl:gap-12">
         <div className="order-2 lg:order-1">
           <p className="mb-5 inline-flex rounded-full border border-sand/25 bg-black/25 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-marigold">Mwaghavul Development Association</p>
           <h1 className="text-balance text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
@@ -25,15 +25,15 @@ export default function Hero() {
             <Link href="/about" className="rounded-full border-2 border-sand/50 px-8 py-4 text-center font-bold transition hover:-translate-y-0.5 hover:bg-sand/10 active:translate-y-0">Our story</Link>
           </div>
         </div>
-        <div className="order-1 mx-auto flex h-[140px] w-[140px] shrink-0 items-center justify-center rounded-full bg-sand/10 p-2 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.6)] motion-safe:animate-[fadein_0.8s_ease-out] lg:order-2 lg:h-[200px] lg:w-[200px] lg:p-3">
+        <div className="order-1 mx-auto flex shrink-0 items-center justify-center rounded-full bg-sand/10 p-6 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.6)] motion-safe:animate-[fadein_0.8s_ease-out] lg:order-2">
           <Image
             src={mwaghavulLogo}
             alt="Mwaghavul community emblem"
-            width={200}
-            height={200}
-            sizes="(min-width: 1024px) 200px, 140px"
+            width={680}
+            height={680}
+            sizes="(min-width: 1024px) 340px, (min-width: 640px) 260px, 200px"
             preload
-            className="h-full w-full aspect-square rounded-full object-contain"
+            className="h-[200px] w-[200px] aspect-square shrink-0 rounded-full object-contain sm:h-[260px] sm:w-[260px] lg:h-[340px] lg:w-[340px]"
           />
         </div>
       </div>
